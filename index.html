@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Tương Tác</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-screen">
+        <div class="login-box">
+            <h2 style="margin-bottom: 10px;">Chào mừng</h2>
+            <p style="color: #94a3b8; margin-bottom: 20px;">Vui lòng nhập tên của bạn để bắt đầu</p>
+            <input type="text" id="player-name-input" class="login-input" placeholder="Tên của bạn">
+            <div id="name-error" class="error-message"></div>
+            <button id="start-game-btn" class="start-btn">Bắt đầu</button>
+            
+            <div class="start-leaderboard">
+                <h3>Bảng Vinh Danh</h3>
+                <ul id="start-leaderboard-list" class="leaderboard-list">
+                    <!-- Leaderboard items -->
+                </ul>
+            </div>
+            
+            <button id="clear-data-btn" class="clear-btn">Xóa dữ liệu (Giáo viên)</button>
+        </div>
+    </div>
+
+    <div id="end-screen">
+        <div class="login-box">
+            <h2 style="color: #fbbf24;">Chúc mừng!</h2>
+            <h3 id="player-name-display" style="color: #818cf8;"></h3>
+            <p style="color: #94a3b8;">Tổng điểm</p>
+            <div id="final-score" class="score-display">0</div>
+            
+            <div class="leaderboard-container">
+                <div class="leaderboard-title">Bảng Vinh Danh</div>
+                <ul id="leaderboard-list" class="leaderboard-list">
+                    <!-- Leaderboard items will be injected here -->
+                </ul>
+            </div>
+            
+            <div class="end-actions">
+                <button id="replay-btn" class="action-btn replay-btn">Chơi lại</button>
+                <button id="new-player-btn" class="action-btn new-player-btn">Người chơi mới</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="player-wrapper">
+      <div id="player-container">
+          <div id="game-header">
+              <div class="header-item">
+                  <span style="color: #fbbf24;">★</span>
+                  <span id="header-score">0</span>
+              </div>
+              <div class="header-divider"></div>
+              <div class="header-item">
+                  <span style="color: #94a3b8;">👤</span>
+                  <span id="header-player-name">Player</span>
+              </div>
+          </div>
+          <video id="videoPlayer" controls playsinline>
+              <source src="video.mp4" type="video/mp4">
+              Trình duyệt của bạn không hỗ trợ thẻ video.
+          </video>
+          <div id="overlay">
+              <div class="modal">
+                  <h2 id="question-text">Câu hỏi</h2>
+                  <div id="options-container" class="options"></div>
+                  <div id="feedback"></div>
+                  <div style="display: flex; justify-content: center; margin-top: 20px;">
+                      <button id="continue-btn">Tiếp tục</button>
+                      <button id="retry-btn">Xem lại & Thử lại</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+  
